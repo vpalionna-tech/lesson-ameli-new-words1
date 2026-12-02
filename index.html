@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super English Mega-Lesson для Амелі (6 років) 🦄</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення дружнього шрифту Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Підключення Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FDF4FF 0%, #EFF6FF 50%, #FEFCE8 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Об'ємні дитячі кнопки */
+        .kid-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+        }
+        .kid-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        /* М'яке похитування замість агресивної помилки */
+        @keyframes gentleWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        .wobble-hint {
+            animation: gentleWobble 0.4s ease-in-out;
+            border-color: #FBBF24 !important;
+            background-color: #FEF3C7 !important;
+        }
+
+        /* Пульсація для активної підказки */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.45); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
+        }
+        .pulse-guide {
+            animation: softPulse 1.7s infinite;
+        }
+
+        /* Анімація появи */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .pop-in {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Анімація стрибка монстрика при годуванні */
+        @keyframes monsterChomp {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(5deg); }
+        }
+        .chomp-anim {
+            animation: monsterChomp 0.45s ease-in-out;
+        }
+
+        /* Кольорові стилі карток */
+        .swatch-red { background-color: #FEE2E2; border-color: #F87171; color: #991B1B; }
+        .swatch-pink { background-color: #FCE7F3; border-color: #F472B6; color: #9D174D; }
+        .swatch-grey { background-color: #F3F4F6; border-color: #9CA3AF; color: #374151; }
+        .swatch-purple { background-color: #F3E8FF; border-color: #C084FC; color: #6B21A8; }
+        .swatch-brown { background-color: #FEF3C7; border-color: #B45309; color: #78350F; }
+        .swatch-green { background-color: #DCFCE7; border-color: #4ADE80; color: #166534; }
+        .swatch-yellow { background-color: #FEF9C3; border-color: #FACC15; color: #854D0E; }
+        .swatch-blue { background-color: #DBEAFE; border-color: #60A5FA; color: #1E40AF; }
+        .swatch-orange { background-color: #FFEDD5; border-color: #FB923C; color: #9A3412; }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- ВЕРХНЯ ПАНЕЛЬ З НАВІГАЦІЄЮ НА 6 ЕТАПІВ (1 ГОДИНА ЗАНЯТТЯ) -->
+    <header class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-4">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-purple-100 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <!-- Заголовок -->
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl sm:text-5xl">🦄</span>
+                    <div>
+                        <h1 class="text-xl sm:text-3xl font-black text-purple-600 leading-tight">Super English для Амелі (6 років)</h1>
+                        <p class="text-xs sm:text-sm font-bold text-slate-400">Великий урок (60 хв): Повторення + Смаколики 🍎 + Дії 🏃‍♀️ + Ігри</p>
+                    </div>
+                </div>
+
+                <!-- Зірочки та підказка часу -->
+                <div class="flex items-center gap-2">
+                    <div class="hidden md:flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-3.5 py-2 rounded-2xl text-xs font-extrabold text-purple-700">
+                        <span>⏱️</span> <span>6 великих етапів</span>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 px-4 py-1.5 sm:px-5 sm:py-2 rounded-2xl flex items-center gap-2 shadow-sm">
+                        <span class="text-2xl">⭐</span>
+                        <span id="star-count" class="text-xl sm:text-2xl font-black text-amber-600">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Етапів навігації -->
+            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-100">
+                <button onclick="switchStage(1)" id="nav-stage-1" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>1. Словничок 📚</span>
+                </button>
+                <button onclick="switchStage(2)" id="nav-stage-2" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>2. Монстрик-гурман 👾</span>
+                </button>
+                <button onclick="switchStage(3)" id="nav-stage-3" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>3. Робот-дії 🤖</span>
+                </button>
+                <button onclick="switchStage(4)" id="nav-stage-4" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>4. Колесо пригод 🎡</span>
+                </button>
+                <button onclick="switchStage(5)" id="nav-stage-5" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>5. Конструктор фраз 🧩</span>
+                </button>
+                <button onclick="switchStage(6)" id="nav-stage-6" class="stage-tab py-2 px-2.5 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-1">
+                    <span>6. Супер-Квіз 🏆</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ОСНОВНИЙ ІГРОВИЙ КОНТЕЙНЕР -->
+    <main id="app-container" class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 flex flex-col items-center justify-start">
+        <!-- Динамічний контент -->
+    </main>
+
+    <!-- М'ЯКЕ ПОВІДОМЛЕННЯ-ПІДКАЗКА -->
+    <div id="feedback-toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div id="feedback-box" class="px-6 py-3 rounded-full shadow-xl border-4 font-black text-lg sm:text-2xl flex items-center gap-3 bg-white">
+            <span id="feedback-emoji">🌟</span>
+            <span id="feedback-text">Awesome, Nika!</span>
+        </div>
+    </div>
+
+    <!-- НИЖНІЙ КОЛОНТИТУЛ -->
+    <footer class="text-center py-3 text-xs sm:text-sm font-bold text-slate-400 px-4">
+        💡 Порада для батьків: робіть маленькі руханки на Етапі 3 (стрибайте та бігайте разом із Амелі)! Натискайте на будь-яке слово 🔊
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. БАЗА ЗНАНЬ (ПОВТОРЕННЯ + ДВІ НОВІ ВЕЛИКІ ТЕМИ ДЛЯ 6 РОКІВ)
+           ========================================================================== */
+        
+        // НОВА ТЕМА №1: Смаколики та Фрукти (Yummy Food & Fruits)
+        const FOOD_WORDS = [
+            { en: 'apple', ua: 'яблучко', emoji: '🍎', bg: 'bg-red-50 border-red-200', article: 'an' },
+            { en: 'banana', ua: 'банан', emoji: '🍌', bg: 'bg-yellow-50 border-yellow-300', article: 'a' },
+            { en: 'strawberry', ua: 'полуничка', emoji: '🍓', bg: 'bg-pink-50 border-pink-200', article: 'a' },
+            { en: 'orange', ua: 'апельсин', emoji: '🍊', bg: 'bg-orange-50 border-orange-200', article: 'an' },
+            { en: 'milk', ua: 'молочко', emoji: '🥛', bg: 'bg-sky-50 border-sky-200', article: 'some' },
+            { en: 'cake', ua: 'тортик', emoji: '🍰', bg: 'bg-purple-50 border-purple-200', article: 'a' },
+            { en: 'ice cream', ua: 'морозиво', emoji: '🍦', bg: 'bg-amber-50 border-amber-200', article: 'an' },
+            { en: 'pizza', ua: 'піца', emoji: '🍕', bg: 'bg-rose-50 border-rose-200', article: 'a' }
+        ];
+
+        // НОВА ТЕМА №2: Веселі дії (Action Verbs + "I can...")
+        const ACTION_WORDS = [
+            { en: 'run', phrase: 'I can run!', ua: 'бігати', emoji: '🏃‍♀️', bg: 'bg-emerald-50 border-emerald-200' },
+            { en: 'jump', phrase: 'I can jump!', ua: 'стрибати', emoji: '🦘', bg: 'bg-amber-50 border-amber-200' },
+            { en: 'swim', phrase: 'I can swim!', ua: 'плавати', emoji: '🏊‍♀️', bg: 'bg-sky-50 border-sky-200' },
+            { en: 'dance', phrase: 'I can dance!', ua: 'танцювати', emoji: '💃', bg: 'bg-pink-50 border-pink-200' },
+            { en: 'sing', phrase: 'I can sing!', ua: 'співати', emoji: '🎤', bg: 'bg-purple-50 border-purple-200' },
+            { en: 'sleep', phrase: 'I can sleep!', ua: 'спати', emoji: '😴', bg: 'bg-indigo-50 border-indigo-200' }
+        ];
+
+        // ПОВТОРЕННЯ: Іграшки та природа
+        const TOYS_NATURE = [
+            { en: 'ball', ua: "м'яч", emoji: '⚽', bg: 'bg-sky-50 border-sky-200' },
+            { en: 'car', ua: 'машинка', emoji: '🚗', bg: 'bg-rose-50 border-rose-200' },
+            { en: 'doll', ua: 'лялька', emoji: '🪆', bg: 'bg-pink-50 border-pink-200' },
+            { en: 'star', ua: 'зірочка', emoji: '⭐', bg: 'bg-amber-50 border-amber-200' },
+            { en: 'tree', ua: 'дерево', emoji: '🌳', bg: 'bg-emerald-50 border-emerald-200' },
+            { en: 'sun', ua: 'сонечко', emoji: '☀️', bg: 'bg-yellow-50 border-yellow-200' }
+        ];
+
+        // ПОВТОРЕННЯ: Тварини
+        const ANIMALS = [
+            { en: 'pig', plural: 'pigs', emoji: '🐷', ua: 'свинка' },
+            { en: 'cat', plural: 'cats', emoji: '🐱', ua: 'котик' },
+            { en: 'dog', plural: 'dogs', emoji: '🐶', ua: 'песик' },
+            { en: 'wolf', plural: 'wolves', emoji: '🐺', ua: 'вовк' },
+            { en: 'fox', plural: 'foxes', emoji: '🦊', ua: 'лисичка' },
+            { en: 'bird', plural: 'birds', emoji: '🐦', ua: 'пташка' },
+            { en: 'rabbit', plural: 'rabbits', emoji: '🐰', ua: 'кролик' },
+            { en: 'mouse', plural: 'mice', emoji: '🐭', ua: 'мишка' },
+            { en: 'bear', plural: 'bears', emoji: '🐻', ua: 'ведмедик' },
+            { en: 'duck', plural: 'ducks', emoji: '🦆', ua: 'качечка' }
+        ];
+
+        // ПОВТОРЕННЯ: Кольори
+        const COLORS = [
+            { en: 'red', swatch: 'swatch-red', emoji: '🔴', ua: 'червоний' },
+            { en: 'pink', swatch: 'swatch-pink', emoji: '🩷', ua: 'рожевий' },
+            { en: 'grey', swatch: 'swatch-grey', emoji: '🩶', ua: 'сірий' },
+            { en: 'purple', swatch: 'swatch-purple', emoji: '🟣', ua: 'фіолетовий' },
+            { en: 'brown', swatch: 'swatch-brown', emoji: '🟤', ua: 'коричневий' },
+            { en: 'green', swatch: 'swatch-green', emoji: '🟢', ua: 'зелений' },
+            { en: 'yellow', swatch: 'swatch-yellow', emoji: '🟡', ua: 'жовтий' },
+            { en: 'blue', swatch: 'swatch-blue', emoji: '🔵', ua: 'синій' },
+            { en: 'orange', swatch: 'swatch-orange', emoji: '🟠', ua: 'помаранчевий' }
+        ];
+
+        // ПОВТОРЕННЯ: Цифри (1-10) та Привітання
+        const NUMBERS = [
+            { num: 1, en: 'one' }, { num: 2, en: 'two' }, { num: 3, en: 'three' },
+            { num: 4, en: 'four' }, { num: 5, en: 'five' }, { num: 6, en: 'six' },
+            { num: 7, en: 'seven' }, { num: 8, en: 'eight' }, { num: 9, en: 'nine' },
+            { num: 10, en: 'ten' }
+        ];
+
+        const GREETINGS = [
+            { en: 'Hello!', ua: 'Привіт!', emoji: '👋', bg: 'bg-pink-50 border-pink-200' },
+            { en: 'Good morning!', ua: 'Доброго ранку!', emoji: '🌅', bg: 'bg-amber-50 border-amber-200' },
+            { en: 'How are you?', ua: 'Як справи?', emoji: '😊', bg: 'bg-emerald-50 border-emerald-200' },
+            { en: 'I am fine!', ua: 'У мене все добре!', emoji: '👍', bg: 'bg-sky-50 border-sky-200' },
+            { en: 'Thank you!', ua: 'Дякую!', emoji: '💖', bg: 'bg-rose-50 border-rose-200' },
+            { en: 'Goodbye!', ua: 'Бувай!', emoji: '🙋‍♂️', bg: 'bg-purple-50 border-purple-200' }
+        ];
+
+        /* ==========================================================================
+           2. СТАН ДОДАТКУ
+           ========================================================================== */
+        const state = {
+            stars: 0,
+            currentStage: 1,
+            
+            // Етап 1: Вкладка словничка
+            dictTab: 'food', // 'food' | 'actions' | 'toys' | 'animals' | 'colors' | 'numbers' | 'greetings'
+            listenedItems: new Set(),
+
+            // Етап 2: Монстрик-гурман (Гра на "I like..." + смаколики + рахунок)
+            monsterRound: 0,
+            monsterTasks: [],
+
+            // Етап 3: Робот-дії (Simon Says / Руханка + Дієслова)
+            robotRound: 0,
+            robotTasks: [],
+
+            // Етап 4: Колесо пригод (Мікс усіх слів)
+            wheelRotation: 0,
+            isSpinning: false,
+            wheelTarget: null,
+            wheelRoundsDone: 0,
+
+            // Етап 5: Конструктор фраз (I like..., I can..., I see..., I have got...)
+            builderIndex: 0,
+            builtWords: [],
+            builderTasks: [],
+
+            // Етап 6: Великий Супер-Квіз (12 завдань на закріплення всього уроку)
+            quizIndex: 0,
+            quizTasks: []
+        };
+
+        /* ==========================================================================
+           3. ОЗВУЧКА ТА ПРИЄМНІ ЗВУКИ
+           ========================================================================== */
+        function speak(text, rate = 0.86) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = rate;
+            utterance.pitch = 1.12;
+
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => v.lang.includes('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Female')));
+            if (preferred) utterance.voice = preferred;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playGentleSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.09);
+                    osc.frequency.setValueAtTime(783.99, now + 0.18);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.27);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'tap') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(500, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'chomp') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(440, now + 0.15);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'tryAgain') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.setValueAtTime(270, now + 0.12);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {}
+        }
+
+        function addStar(amount = 1) {
+            state.stars += amount;
+            const el = document.getElementById('star-count');
+            el.textContent = state.stars;
+            el.parentElement.classList.add('scale-110');
+            setTimeout(() => el.parentElement.classList.remove('scale-110'), 250);
+        }
+
+        function celebrate(big = false) {
+            playGentleSound('success');
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: big ? 130 : 35,
+                    spread: big ? 100 : 65,
+                    origin: { y: 0.65 }
+                });
+            }
+        }
+
+        let toastTimeout;
+        function showFeedback(isSuccess, customText = null) {
+            const toast = document.getElementById('feedback-toast');
+            const box = document.getElementById('feedback-box');
+            const emoji = document.getElementById('feedback-emoji');
+            const text = document.getElementById('feedback-text');
+
+            clearTimeout(toastTimeout);
+
+            if (isSuccess) {
+                const praises = ["Awesome, Ameli!", "Super star!", "Yummy & Great!", "Fantastic!", "You did it!"];
+                box.className = "px-6 py-3 rounded-full shadow-xl border-4 font-black text-lg sm:text-2xl flex items-center gap-3 bg-emerald-50 border-emerald-400 text-emerald-700";
+                emoji.textContent = "⭐";
+                text.textContent = customText || praises[Math.floor(Math.random() * praises.length)];
+            } else {
+                box.className = "px-6 py-3 rounded-full shadow-xl border-4 font-black text-lg sm:text-2xl flex items-center gap-3 bg-amber-50 border-amber-400 text-amber-800";
+                emoji.textContent = "💡";
+                text.textContent = customText || "Try again! Listen 🔊";
+            }
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 1900);
+        }
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        /* ==========================================================================
+           4. ІНІЦІАЛІЗАЦІЯ УСІХ ЗАВДАНЬ НА ГОДИННИЙ УРОК
+           ========================================================================== */
+        function initAllTasks() {
+            // Етап 2: Монстрик-гурман (8 раундів з їжею, кольорами та цифрами)
+            state.monsterTasks = [
+                {
+                    speech: "Yum! I like red apples!",
+                    uaHint: "Монстрик каже, що любить червоні яблучка! Нагодуй його:",
+                    options: shuffle([
+                        { en: "red apple", emoji: "🍎", count: 1, correct: true },
+                        { en: "yellow banana", emoji: "🍌", count: 1, correct: false },
+                        { en: "white milk", emoji: "🥛", count: 1, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like two yellow bananas!",
+                    uaHint: "Послухай уважно: скільки бананів хоче Монстрик?",
+                    options: shuffle([
+                        { en: "two bananas", emoji: "🍌", count: 2, correct: true },
+                        { en: "one banana", emoji: "🍌", count: 1, correct: false },
+                        { en: "three strawberries", emoji: "🍓", count: 3, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like ice cream! Please give me ice cream!",
+                    uaHint: "Знайди улюблений десерт Монстрика:",
+                    options: shuffle([
+                        { en: "ice cream", emoji: "🍦", count: 1, correct: true },
+                        { en: "pizza", emoji: "🍕", count: 1, correct: false },
+                        { en: "orange", emoji: "🍊", count: 1, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like three pink strawberries!",
+                    uaHint: "Порахуй полунички для Монстрика!",
+                    options: shuffle([
+                        { en: "three strawberries", emoji: "🍓", count: 3, correct: true },
+                        { en: "two strawberries", emoji: "🍓", count: 2, correct: false },
+                        { en: "three apples", emoji: "🍎", count: 3, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like cake! A big yummy cake!",
+                    uaHint: "Що хоче з'їсти Монстрик?",
+                    options: shuffle([
+                        { en: "cake", emoji: "🍰", count: 1, correct: true },
+                        { en: "milk", emoji: "🥛", count: 1, correct: false },
+                        { en: "banana", emoji: "🍌", count: 1, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like four orange oranges!",
+                    uaHint: "Порахуй апельсинки (four)!",
+                    options: shuffle([
+                        { en: "four oranges", emoji: "🍊", count: 4, correct: true },
+                        { en: "two oranges", emoji: "🍊", count: 2, correct: false },
+                        { en: "four pizzas", emoji: "🍕", count: 4, correct: false }
+                    ])
+                },
+                {
+                    speech: "I like pizza and milk!",
+                    uaHint: "Обери піцу для Монстрика:",
+                    options: shuffle([
+                        { en: "pizza", emoji: "🍕", count: 1, correct: true },
+                        { en: "apple", emoji: "🍎", count: 1, correct: false },
+                        { en: "ice cream", emoji: "🍦", count: 1, correct: false }
+                    ])
+                }
+            ];
+
+            // Етап 3: Робот-дії (6 раундів з дієсловами + руханка для Амелі)
+            state.robotTasks = [
+                {
+                    speech: "Ameli, let's jump! I can jump!",
+                    actionUa: "Пострибай на місці 3 рази як зайчик 🐰, а потім натисни на картку!",
+                    targetEn: "jump",
+                    options: shuffle([
+                        { en: "jump", emoji: "🦘", ua: "стрибати", correct: true },
+                        { en: "sleep", emoji: "😴", ua: "спати", correct: false },
+                        { en: "swim", emoji: "🏊‍♀️", ua: "плавати", correct: false }
+                    ])
+                },
+                {
+                    speech: "Ameli, let's run! I can run!",
+                    actionUa: "Побігай на місці дуже швидко 🏃‍♀️, а потім обери правильне слово!",
+                    targetEn: "run",
+                    options: shuffle([
+                        { en: "run", emoji: "🏃‍♀️", ua: "бігати", correct: true },
+                        { en: "sing", emoji: "🎤", ua: "співати", correct: false },
+                        { en: "dance", emoji: "💃", ua: "танцювати", correct: false }
+                    ])
+                },
+                {
+                    speech: "Ameli, let's dance! I can dance!",
+                    actionUa: "Зроби веселий танцювальний рух 💃 і знайди картку!",
+                    targetEn: "dance",
+                    options: shuffle([
+                        { en: "dance", emoji: "💃", ua: "танцювати", correct: true },
+                        { en: "jump", emoji: "🦘", ua: "стрибати", correct: false },
+                        { en: "run", emoji: "🏃‍♀️", ua: "бігати", correct: false }
+                    ])
+                },
+                {
+                    speech: "Ameli, let's swim! I can swim!",
+                    actionUa: "Покажи ручками, як ти пливеш у морі 🏊‍♀️, і натисни відповідь!",
+                    targetEn: "swim",
+                    options: shuffle([
+                        { en: "swim", emoji: "🏊‍♀️", ua: "плавати", correct: true },
+                        { en: "sleep", emoji: "😴", ua: "спати", correct: false },
+                        { en: "sing", emoji: "🎤", ua: "співати", correct: false }
+                    ])
+                },
+                {
+                    speech: "Ameli, let's sing! La-la-la! I can sing!",
+                    actionUa: "Проспівай весело «La-la-la!» 🎤 і знайди потрібну картинку!",
+                    targetEn: "sing",
+                    options: shuffle([
+                        { en: "sing", emoji: "🎤", ua: "співати", correct: true },
+                        { en: "run", emoji: "🏃‍♀️", ua: "бігати", correct: false },
+                        { en: "swim", emoji: "🏊‍♀️", ua: "плавати", correct: false }
+                    ])
+                },
+                {
+                    speech: "Shhh! Let's sleep! I can sleep!",
+                    actionUa: "Закрий оченята на 3 секунди, ніби спиш 😴, а потім обери слово!",
+                    targetEn: "sleep",
+                    options: shuffle([
+                        { en: "sleep", emoji: "😴", ua: "спати", correct: true },
+                        { en: "dance", emoji: "💃", ua: "танцювати", correct: false },
+                        { en: "jump", emoji: "🦘", ua: "стрибати", correct: false }
+                    ])
+                }
+            ];
+
+            // Етап 5: Конструктор речень (8 речень на всі вивчені моделі!)
+            state.builderTasks = [
+                {
+                    modelBadge: "Нова модель: I like...",
+                    target: ["I like", "red", "apples"],
+                    fullSpeech: "I like red apples.",
+                    emoji: "🍎",
+                    swatch: "swatch-red",
+                    distractors: ["I can", "blue", "jump"]
+                },
+                {
+                    modelBadge: "Нова модель: I can...",
+                    target: ["I can", "jump"],
+                    fullSpeech: "I can jump!",
+                    emoji: "🦘",
+                    swatch: "swatch-green",
+                    distractors: ["I like", "apple", "pink"]
+                },
+                {
+                    modelBadge: "Повторення: I see...",
+                    target: ["I see", "a", "brown", "bear"],
+                    fullSpeech: "I see a brown bear.",
+                    emoji: "🐻",
+                    swatch: "swatch-brown",
+                    distractors: ["I can", "yellow", "pizza"]
+                },
+                {
+                    modelBadge: "Нова модель: I like...",
+                    target: ["I like", "yellow", "bananas"],
+                    fullSpeech: "I like yellow bananas.",
+                    emoji: "🍌",
+                    swatch: "swatch-yellow",
+                    distractors: ["I see", "grey", "swim"]
+                },
+                {
+                    modelBadge: "Нова модель: I can...",
+                    target: ["I can", "swim"],
+                    fullSpeech: "I can swim!",
+                    emoji: "🏊‍♀️",
+                    swatch: "swatch-blue",
+                    distractors: ["I have got", "cake", "orange"]
+                },
+                {
+                    modelBadge: "Повторення: I have got...",
+                    target: ["I have got", "a", "blue", "ball"],
+                    fullSpeech: "I have got a blue ball.",
+                    emoji: "⚽",
+                    swatch: "swatch-blue",
+                    distractors: ["I like", "red", "fox"]
+                },
+                {
+                    modelBadge: "Нова модель: I like...",
+                    target: ["I like", "pink", "ice cream"],
+                    fullSpeech: "I like pink ice cream.",
+                    emoji: "🍦",
+                    swatch: "swatch-pink",
+                    distractors: ["I can", "brown", "tree"]
+                },
+                {
+                    modelBadge: "Нова модель: I can...",
+                    target: ["I can", "dance"],
+                    fullSpeech: "I can dance!",
+                    emoji: "💃",
+                    swatch: "swatch-purple",
+                    distractors: ["I see", "milk", "car"]
+                }
+            ];
+
+            // Етап 6: Великий Супер-Квіз (12 завдань упереміш на весь пройдений матеріал)
+            state.quizTasks = [
+                {
+                    category: "Смаколики 🍎",
+                    speech: "I like strawberries!",
+                    promptUa: "Послухай фразу та обери картинку:",
+                    options: shuffle([
+                        { label: "strawberry", emoji: "🍓", swatch: "swatch-pink", correct: true },
+                        { label: "apple", emoji: "🍎", swatch: "swatch-red", correct: false },
+                        { label: "banana", emoji: "🍌", swatch: "swatch-yellow", correct: false }
+                    ])
+                },
+                {
+                    category: "Дії 🏃‍♀️",
+                    speech: "I can swim!",
+                    promptUa: "Що вміє робити герой? Послухай:",
+                    options: shuffle([
+                        { label: "swim", emoji: "🏊‍♀️", swatch: "swatch-blue", correct: true },
+                        { label: "sleep", emoji: "😴", swatch: "swatch-purple", correct: false },
+                        { label: "run", emoji: "🏃‍♀️", swatch: "swatch-green", correct: false }
+                    ])
+                },
+                {
+                    category: "Цифри + Тварини 🦊",
+                    speech: "five orange foxes",
+                    promptUa: "Порахуй лисичок! Скільки їх?",
+                    options: shuffle([
+                        { label: "5 foxes", emoji: "🦊", count: 5, swatch: "swatch-orange", correct: true },
+                        { label: "3 foxes", emoji: "🦊", count: 3, swatch: "swatch-orange", correct: false },
+                        { label: "5 pigs", emoji: "🐷", count: 5, swatch: "swatch-pink", correct: false }
+                    ])
+                },
+                {
+                    category: "Фраза I see... 👀",
+                    speech: "I see a yellow star.",
+                    promptUa: "Що ми бачимо? Натисни на правильну картку:",
+                    options: shuffle([
+                        { label: "yellow star", emoji: "⭐", swatch: "swatch-yellow", correct: true },
+                        { label: "green tree", emoji: "🌳", swatch: "swatch-green", correct: false },
+                        { label: "red car", emoji: "🚗", swatch: "swatch-red", correct: false }
+                    ])
+                },
+                {
+                    category: "Смаколики 🍦",
+                    speech: "I like ice cream!",
+                    promptUa: "Знайди солодкий смаколик:",
+                    options: shuffle([
+                        { label: "ice cream", emoji: "🍦", swatch: "swatch-amber", correct: true },
+                        { label: "milk", emoji: "🥛", swatch: "swatch-blue", correct: false },
+                        { label: "pizza", emoji: "🍕", swatch: "swatch-orange", correct: false }
+                    ])
+                },
+                {
+                    category: "Дії 💃",
+                    speech: "I can dance!",
+                    promptUa: "Послухай дієслово та обери картинку:",
+                    options: shuffle([
+                        { label: "dance", emoji: "💃", swatch: "swatch-pink", correct: true },
+                        { label: "jump", emoji: "🦘", swatch: "swatch-green", correct: false },
+                        { label: "sing", emoji: "🎤", swatch: "swatch-purple", correct: false }
+                    ])
+                },
+                {
+                    category: "Кольори + Тварини 🐭",
+                    speech: "I see a grey mouse.",
+                    promptUa: "Хто сховався на картці?",
+                    options: shuffle([
+                        { label: "grey mouse", emoji: "🐭", swatch: "swatch-grey", correct: true },
+                        { label: "brown bear", emoji: "🐻", swatch: "swatch-brown", correct: false },
+                        { label: "pink pig", emoji: "🐷", swatch: "swatch-pink", correct: false }
+                    ])
+                },
+                {
+                    category: "Цифри (1–10) 🔢",
+                    speech: "eight",
+                    promptUa: "Яку цифру ти почула?",
+                    options: shuffle([
+                        { label: "eight (8)", emoji: "8️⃣", swatch: "swatch-purple", correct: true },
+                        { label: "six (6)", emoji: "6️⃣", swatch: "swatch-blue", correct: false },
+                        { label: "ten (10)", emoji: "🔟", swatch: "swatch-green", correct: false }
+                    ])
+                },
+                {
+                    category: "Смаколики 🍰",
+                    speech: "I like cake!",
+                    promptUa: "Послухай і знайди святковий смаколик:",
+                    options: shuffle([
+                        { label: "cake", emoji: "🍰", swatch: "swatch-pink", correct: true },
+                        { label: "orange", emoji: "🍊", swatch: "swatch-orange", correct: false },
+                        { label: "banana", emoji: "🍌", swatch: "swatch-yellow", correct: false }
+                    ])
+                },
+                {
+                    category: "Привітання 👋",
+                    speech: "Good morning!",
+                    promptUa: "Що ми кажемо вранці?",
+                    options: shuffle([
+                        { label: "Good morning!", emoji: "🌅", swatch: "swatch-yellow", correct: true },
+                        { label: "Goodbye!", emoji: "🙋‍♂️", swatch: "swatch-purple", correct: false },
+                        { label: "Thank you!", emoji: "💖", swatch: "swatch-pink", correct: false }
+                    ])
+                }
+            ];
+        }
+
+        /* ==========================================================================
+           5. НАВІГАЦІЯ
+           ========================================================================== */
+        function switchStage(stageNum) {
+            playGentleSound('tap');
+            state.currentStage = stageNum;
+            updateNavUI();
+            renderCurrentStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavUI() {
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`nav-stage-${i}`);
+                if (!btn) continue;
+                if (i === state.currentStage) {
+                    btn.className = "stage-tab py-2.5 px-2.5 rounded-xl font-black text-xs bg-purple-600 text-white shadow-md transition-all flex items-center justify-center gap-1 scale-[1.02]";
+                } else {
+                    btn.className = "stage-tab py-2.5 px-2.5 rounded-xl font-extrabold text-xs bg-transparent hover:bg-white text-slate-500 transition-all flex items-center justify-center gap-1";
+                }
+            }
+        }
+
+        function renderCurrentStage() {
+            const container = document.getElementById('app-container');
+            container.innerHTML = '';
+
+            if (state.currentStage === 1) renderStage1Dictionary(container);
+            else if (state.currentStage === 2) renderStage2Monster(container);
+            else if (state.currentStage === 3) renderStage3Robot(container);
+            else if (state.currentStage === 4) renderStage4Wheel(container);
+            else if (state.currentStage === 5) renderStage5Builder(container);
+            else if (state.currentStage === 6) renderStage6Quiz(container);
+            else if (state.currentStage === 7) renderVictoryScreen(container);
+        }
+
+        /* ==========================================================================
+           6. ЕТАП 1: ВЕЛИКИЙ ІНТЕРАКТИВНИЙ СЛОВНИЧОК (Нові теми + Повторення)
+           ========================================================================== */
+        function renderStage1Dictionary(container) {
+            const tabs = [
+                { id: 'food', label: '🍎 НОВЕ: Смаколики' },
+                { id: 'actions', label: '🏃‍♀️ НОВЕ: Дії' },
+                { id: 'toys', label: '⚽ Іграшки та природа' },
+                { id: 'animals', label: '🦊 Тварини' },
+                { id: 'colors', label: '🎨 Кольори' },
+                { id: 'numbers', label: '🔢 Цифри (1–10)' },
+                { id: 'greetings', label: '👋 Привітання' }
+            ];
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full flex flex-col items-center pop-in";
+
+            // Пояснення для дитини та батьків
+            const banner = document.createElement('div');
+            banner.className = "w-full bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-purple-100 mb-5 text-center";
+            banner.innerHTML = `
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-1">Крок 1. Знайомимося з новими словами та повторюємо старі 📚</h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-500">Натискай на кожну картку, слухай вимову 🔊 і повторюй вголос! Прослухано карток: <span class="text-purple-600 font-black">${state.listenedItems.size}</span></p>
+            `;
+            wrapper.appendChild(banner);
+
+            // Вкладки категорій
+            const pillBar = document.createElement('div');
+            pillBar.className = "bg-white rounded-3xl sm:rounded-full shadow-sm border border-slate-200 p-2 flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6";
+
+            tabs.forEach(tab => {
+                const isActive = state.dictTab === tab.id;
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-2 rounded-full font-extrabold text-xs sm:text-sm transition-all ${
+                    isActive 
+                    ? 'bg-pink-500 text-white shadow-md scale-105' 
+                    : 'bg-slate-50 hover:bg-slate-100 text-slate-600'
+                }`;
+                btn.textContent = tab.label;
+                btn.onclick = () => {
+                    playGentleSound('tap');
+                    state.dictTab = tab.id;
+                    renderCurrentStage();
+                };
+                pillBar.appendChild(btn);
+            });
+            wrapper.appendChild(pillBar);
+
+            // Сітка карток
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full";
+
+            if (state.dictTab === 'food') {
+                FOOD_WORDS.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, item.ua, item.bg, `I like ${item.en}!`));
+                });
+            } else if (state.dictTab === 'actions') {
+                ACTION_WORDS.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, `${item.ua} (${item.phrase})`, item.bg, item.phrase));
+                });
+            } else if (state.dictTab === 'toys') {
+                TOYS_NATURE.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, item.ua, item.bg, `I see a ${item.en}.`));
+                });
+            } else if (state.dictTab === 'animals') {
+                ANIMALS.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, item.ua, 'bg-amber-50 border-amber-200', `I see a ${item.en}.`));
+                });
+            } else if (state.dictTab === 'colors') {
+                COLORS.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, item.ua, item.swatch, item.en));
+                });
+            } else if (state.dictTab === 'numbers') {
+                grid.className = "grid grid-cols-2 sm:grid-cols-5 gap-4 w-full";
+                NUMBERS.forEach(item => {
+                    grid.appendChild(createDictCard(`${item.num}`, item.en, `Цифра ${item.num}`, 'bg-sky-50 border-sky-200', item.en, true));
+                });
+            } else if (state.dictTab === 'greetings') {
+                GREETINGS.forEach(item => {
+                    grid.appendChild(createDictCard(item.emoji, item.en, item.ua, item.bg, item.en));
+                });
+            }
+
+            wrapper.appendChild(grid);
+
+            // Кнопка переходу до гри №1
+            const nextWrap = document.createElement('div');
+            nextWrap.className = "mt-8 flex flex-wrap justify-center gap-4";
+            nextWrap.innerHTML = `
+                <button onclick="switchStage(2)" class="kid-btn bg-purple-600 hover:bg-purple-700 text-white border-4 border-purple-700 px-8 py-4 rounded-3xl font-black text-lg sm:text-xl inline-flex items-center gap-3">
+                    <span>Далі: Гра «Монстрик-гурман» 👾</span> <span>➡️</span>
+                </button>
+            `;
+            wrapper.appendChild(nextWrap);
+
+            container.appendChild(wrapper);
+        }
+
+        function createDictCard(visual, titleEn, subtitleUa, colorClasses, speechPhrase, isNumber = false) {
+            const isListened = state.listenedItems.has(titleEn);
+            const card = document.createElement('button');
+            card.className = `kid-btn ${colorClasses} border-4 rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center text-center min-h-[165px] cursor-pointer relative group`;
+            
+            card.innerHTML = `
+                <span class="absolute top-3 right-3 text-base ${isListened ? 'opacity-100' : 'opacity-50 group-hover:opacity-100'}">${isListened ? '✅' : '🔊'}</span>
+                <div class="${isNumber ? 'text-5xl font-black text-indigo-600' : 'text-5xl sm:text-6xl'} mb-2 transition-transform group-hover:scale-110">${visual}</div>
+                <div class="text-xl sm:text-2xl font-black text-slate-800">${titleEn}</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">${subtitleUa}</div>
+            `;
+
+            card.onclick = () => {
+                playGentleSound('tap');
+                speak(speechPhrase);
+                if (!state.listenedItems.has(titleEn)) {
+                    state.listenedItems.add(titleEn);
+                    if (state.listenedItems.size % 5 === 0) {
+                        addStar(1);
+                        showFeedback(true, "Чудово! +1 зірочка за вивчення слів!");
+                    }
+                    renderCurrentStage();
+                }
+            };
+            return card;
+        }
+
+        /* ==========================================================================
+           7. ЕТАП 2: МОНСТРИК-ГУРМАН 👾 (Вивчаємо "I like..." + смаколики + рахунок)
+           ========================================================================== */
+        function renderStage2Monster(container) {
+            const task = state.monsterTasks[state.monsterRound];
+            const progress = `${state.monsterRound + 1} / ${state.monsterTasks.length}`;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-pink-200 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-pink-100 text-pink-700 px-4 py-1.5 rounded-full font-extrabold text-xs sm:text-sm">Етап 2: Монстрик-гурман 👾</span>
+                    <span class="font-black text-slate-400 text-sm">Раунд ${progress}</span>
+                </div>
+
+                <!-- Веселий Монстрик -->
+                <div class="mb-4 flex flex-col items-center">
+                    <div id="monster-avatar" class="text-7xl sm:text-8xl mb-2 transition-transform">👾</div>
+                    <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl px-5 py-2.5 inline-block max-w-md">
+                        <p class="text-sm sm:text-base font-extrabold text-pink-900">${task.uaHint}</p>
+                    </div>
+                </div>
+
+                <!-- Кнопка озвучки бажання Монстрика -->
+                <button onclick="speak('${task.speech}')" class="kid-btn pulse-guide bg-gradient-to-r from-pink-500 to-rose-500 text-white border-4 border-rose-600 px-8 py-3.5 rounded-3xl font-black text-xl sm:text-2xl mb-7 inline-flex items-center gap-3">
+                    <span>Послухати Монстрика</span> <span>🔊</span>
+                </button>
+
+                <!-- Варіанти їжі -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="monster-options"></div>
+            `;
+
+            container.appendChild(wrapper);
+            const grid = wrapper.querySelector('#monster-options');
+
+            task.options.forEach(opt => {
+                const card = document.createElement('button');
+                card.className = "kid-btn bg-amber-50 hover:bg-amber-100 border-4 border-amber-300 rounded-3xl p-5 flex flex-col items-center justify-center min-h-[165px]";
+                const emojis = Array(opt.count).fill(`<span class="text-5xl">${opt.emoji}</span>`).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-center gap-1 mb-2">${emojis}</div>
+                    <span class="font-black text-lg text-slate-800">${opt.en}</span>
+                `;
+
+                card.onclick = () => {
+                    if (opt.correct) {
+                        playGentleSound('chomp');
+                        const avatar = document.getElementById('monster-avatar');
+                        if (avatar) {
+                            avatar.textContent = "😋";
+                            avatar.classList.add('chomp-anim');
+                        }
+                        speak("Yummy! Thank you, Ameli!");
+                        addStar(1);
+                        celebrate(false);
+                        showFeedback(true, "Ням-ням! Дуже смачно!");
+
+                        setTimeout(() => {
+                            if (state.monsterRound + 1 < state.monsterTasks.length) {
+                                state.monsterRound++;
+                                renderCurrentStage();
+                            } else {
+                                switchStage(3);
+                            }
+                        }, 1600);
+                    } else {
+                        playGentleSound('tryAgain');
+                        card.classList.add('wobble-hint');
+                        setTimeout(() => card.classList.remove('wobble-hint'), 500);
+                        showFeedback(false, "Ой, він хоче інше! Послухай ще раз 🔊");
+                        speak(task.speech);
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+
+            setTimeout(() => speak(task.speech), 350);
+        }
+
+        /* ==========================================================================
+           8. ЕТАП 3: РОБОТ-ДІЇ 🤖 (Інтерактивна руханка + "I can...")
+           ========================================================================== */
+        function renderStage3Robot(container) {
+            const task = state.robotTasks[state.robotRound];
+            const progress = `${state.robotRound + 1} / ${state.robotTasks.length}`;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-emerald-200 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full font-extrabold text-xs sm:text-sm">Етап 3: Робот-дії та Руханка 🤖</span>
+                    <span class="font-black text-slate-400 text-sm">Команда ${progress}</span>
+                </div>
+
+                <div class="text-6xl sm:text-7xl mb-2">🤖</div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Виконай рух разом із Роботом!</h2>
+                
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-5 max-w-xl mx-auto">
+                    <p class="text-sm sm:text-base font-extrabold text-emerald-900">${task.actionUa}</p>
+                </div>
+
+                <button onclick="speak('${task.speech}')" class="kid-btn pulse-guide bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-4 border-teal-600 px-8 py-3.5 rounded-3xl font-black text-xl sm:text-2xl mb-7 inline-flex items-center gap-3">
+                    <span>Почути команду Робота</span> <span>🔊</span>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="robot-options"></div>
+            `;
+
+            container.appendChild(wrapper);
+            const grid = wrapper.querySelector('#robot-options');
+
+            task.options.forEach(opt => {
+                const card = document.createElement('button');
+                card.className = "kid-btn bg-sky-50 hover:bg-sky-100 border-4 border-sky-200 rounded-3xl p-5 flex flex-col items-center justify-center min-h-[165px]";
+                card.innerHTML = `
+                    <span class="text-6xl mb-2">${opt.emoji}</span>
+                    <span class="font-black text-2xl text-slate-800">${opt.en}</span>
+                    <span class="text-xs font-bold text-slate-500 mt-1">${opt.ua}</span>
+                `;
+
+                card.onclick = () => {
+                    if (opt.correct) {
+                        speak(`I can ${opt.en}! Super Ameli!`);
+                        addStar(1);
+                        celebrate(false);
+                        showFeedback(true, `Молодець! I can ${opt.en}!`);
+
+                        setTimeout(() => {
+                            if (state.robotRound + 1 < state.robotTasks.length) {
+                                state.robotRound++;
+                                renderCurrentStage();
+                            } else {
+                                switchStage(4);
+                            }
+                        }, 1500);
+                    } else {
+                        playGentleSound('tryAgain');
+                        card.classList.add('wobble-hint');
+                        setTimeout(() => card.classList.remove('wobble-hint'), 500);
+                        showFeedback(false, "Try again! Listen to the Robot 🔊");
+                        speak(task.speech);
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+
+            setTimeout(() => speak(task.speech), 350);
+        }
+
+        /* ==========================================================================
+           9. ЕТАП 4: КОЛЕСО ПРИГОД 🎡 (Мікс нових та старих слів)
+           ========================================================================== */
+        function renderStage4Wheel(container) {
+            const wheelItems = [
+                { en: 'apple', emoji: '🍎' },
+                { en: 'ice cream', emoji: '🍦' },
+                { en: 'jump', emoji: '🦘' },
+                { en: 'swim', emoji: '🏊‍♀️' },
+                { en: 'pizza', emoji: '🍕' },
+                { en: 'fox', emoji: '🦊' },
+                { en: 'star', emoji: '⭐' },
+                { en: 'cake', emoji: '🍰' }
+            ];
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-amber-200 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-extrabold text-sm">Етап 4: Колесо пригод 🎡</span>
+                    <span class="font-black text-amber-600 text-sm">Зіграно: ${state.wheelRoundsDone} / 5</span>
+                </div>
+
+                <h2 class="text-2xl font-black text-slate-800 mb-1">Крути колесо і вгадай слово! 🎡</h2>
+                <p class="text-sm font-bold text-slate-500 mb-6">Натисни «Крутити!», дочекайся зупинки та обери слово англійською</p>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <!-- Колесо -->
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                        <div class="absolute -top-4 z-20 text-4xl drop-shadow-md">🔻</div>
+                        <div id="wheel-disc" style="transform: rotate(${state.wheelRotation}deg); transition: transform 2.4s cubic-bezier(0.17, 0.67, 0.12, 0.99);" 
+                             class="w-full h-full rounded-full border-8 border-purple-500 shadow-xl relative overflow-hidden bg-gradient-to-tr from-amber-100 via-pink-100 to-sky-100">
+                            ${wheelItems.map((item, idx) => {
+                                const angle = idx * 45;
+                                return `
+                                    <div style="transform: rotate(${angle}deg);" class="absolute inset-0 flex justify-center pt-4">
+                                        <span class="text-3xl sm:text-4xl">${item.emoji}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                            <div class="absolute inset-0 m-auto w-16 h-16 bg-white rounded-full border-4 border-purple-500 flex items-center justify-center shadow-inner font-black text-purple-600 text-xs">
+                                SPIN
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Панель вибору -->
+                    <div class="flex-1 w-full max-w-sm flex flex-col items-center">
+                        <button onclick="spinAdventureWheel()" class="kid-btn pulse-guide bg-gradient-to-r from-amber-400 to-orange-500 text-white border-4 border-orange-500 px-8 py-4 rounded-3xl font-black text-2xl mb-5 w-full">
+                            Крутити! 🎡
+                        </button>
+
+                        <div class="w-full">
+                            ${state.wheelTarget ? renderWheelChoices(state.wheelTarget, wheelItems) : `
+                                <div class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-6 text-slate-400 font-bold">
+                                    Натисни кнопку вище, щоб запустити колесо! 👆
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+        }
+
+        function renderWheelChoices(targetItem, allItems) {
+            const distractors = shuffle(allItems.filter(i => i.en !== targetItem.en)).slice(0, 2);
+            const choices = shuffle([targetItem, ...distractors]);
+
+            return `
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-3xl p-4 pop-in">
+                    <div class="text-5xl mb-2">${targetItem.emoji}</div>
+                    <p class="font-extrabold text-purple-900 text-sm mb-3">Що випало? Обери правильне слово:</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${choices.map(c => `
+                            <button onclick="checkAdventureWheel('${c.en}', '${targetItem.en}', this)" class="kid-btn bg-white hover:bg-amber-50 border-2 border-purple-200 py-2.5 px-4 rounded-2xl font-black text-xl text-slate-800 flex items-center justify-between">
+                                <span>${c.en}</span>
+                                <span class="text-sm text-slate-400">🔊</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function spinAdventureWheel() {
+            if (state.isSpinning) return;
+            state.isSpinning = true;
+            playGentleSound('tap');
+
+            const wheelItems = [
+                { en: 'apple', emoji: '🍎' }, { en: 'ice cream', emoji: '🍦' },
+                { en: 'jump', emoji: '🦘' }, { en: 'swim', emoji: '🏊‍♀️' },
+                { en: 'pizza', emoji: '🍕' }, { en: 'fox', emoji: '🦊' },
+                { en: 'star', emoji: '⭐' }, { en: 'cake', emoji: '🍰' }
+            ];
+
+            const chosenIndex = Math.floor(Math.random() * wheelItems.length);
+            const chosenItem = wheelItems[chosenIndex];
+
+            const extraSpins = 360 * 4;
+            const targetAngle = 360 - (chosenIndex * 45);
+            state.wheelRotation = state.wheelRotation - (state.wheelRotation % 360) + extraSpins + targetAngle;
+
+            const disc = document.getElementById('wheel-disc');
+            if (disc) disc.style.transform = `rotate(${state.wheelRotation}deg)`;
+
+            setTimeout(() => {
+                state.isSpinning = false;
+                state.wheelTarget = chosenItem;
+                speak("What is it, Ameli?");
+                renderCurrentStage();
+            }, 2500);
+        }
+
+        function checkAdventureWheel(selectedEn, correctEn, btnEl) {
+            speak(selectedEn);
+            if (selectedEn === correctEn) {
+                addStar(1);
+                celebrate(false);
+                showFeedback(true, `Yes! ${correctEn}!`);
+                state.wheelTarget = null;
+                state.wheelRoundsDone++;
+
+                setTimeout(() => {
+                    if (state.wheelRoundsDone >= 5) {
+                        switchStage(5);
+                    } else {
+                        renderCurrentStage();
+                    }
+                }, 1200);
+            } else {
+                playGentleSound('tryAgain');
+                btnEl.classList.add('wobble-hint');
+                setTimeout(() => btnEl.classList.remove('wobble-hint'), 500);
+                showFeedback(false, "Try again! Look closely 👀");
+            }
+        }
+
+        /* ==========================================================================
+           10. ЕТАП 5: КОНСТРУКТОР ФРАЗ 🧩 ("I like...", "I can...", "I see...", "I have got...")
+           ========================================================================== */
+        function renderStage5Builder(container) {
+            const task = state.builderTasks[state.builderIndex];
+            const progress = `${state.builderIndex + 1} / ${state.builderTasks.length}`;
+
+            if (!task.pool) {
+                task.pool = shuffle([...task.target, ...task.distractors]);
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-indigo-200 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <span class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full font-extrabold text-xs sm:text-sm">${task.modelBadge}</span>
+                    <span class="font-black text-slate-400 text-sm">Речення ${progress}</span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Склади речення з кнопок! 🧩</h2>
+                <p class="text-sm font-bold text-slate-500 mb-4">Натискай на слова по порядку та слухай кожне слово</p>
+
+                <!-- Картинка-підказка -->
+                <div class="inline-flex flex-col items-center justify-center ${task.swatch} border-4 rounded-3xl px-8 py-4 mb-5 shadow-sm">
+                    <span class="text-6xl mb-1">${task.emoji}</span>
+                    <button onclick="speak('${task.fullSpeech}')" class="mt-1 bg-white/90 hover:bg-white px-4 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 shadow-sm">
+                        <span>Послухати речення</span> <span>🔊</span>
+                    </button>
+                </div>
+
+                <!-- Слоти -->
+                <div class="bg-slate-50 border-4 border-dashed border-indigo-200 rounded-3xl p-4 min-h-[76px] flex flex-wrap items-center justify-center gap-2 mb-6" id="builder-slots"></div>
+
+                <!-- Банк слів -->
+                <div class="flex flex-wrap items-center justify-center gap-3" id="builder-bank"></div>
+            `;
+
+            container.appendChild(wrapper);
+
+            const slotsEl = wrapper.querySelector('#builder-slots');
+            const bankEl = wrapper.querySelector('#builder-bank');
+
+            task.target.forEach((w, idx) => {
+                const slot = document.createElement('div');
+                const filled = state.builtWords[idx];
+                if (filled) {
+                    slot.className = "bg-indigo-600 text-white px-4 py-2 rounded-2xl font-black text-xl sm:text-2xl shadow-md pop-in";
+                    slot.textContent = filled;
+                } else {
+                    slot.className = "bg-white border-2 border-slate-300 text-slate-300 px-5 py-2 rounded-2xl font-black text-xl sm:text-2xl";
+                    slot.textContent = "?";
+                }
+                slotsEl.appendChild(slot);
+            });
+
+            task.pool.forEach(word => {
+                const btn = document.createElement('button');
+                const isUsed = state.builtWords.includes(word);
+                btn.className = `kid-btn px-5 py-3 rounded-2xl font-black text-xl sm:text-2xl border-4 ${
+                    isUsed 
+                    ? 'bg-slate-100 text-slate-300 border-slate-200 opacity-40 pointer-events-none' 
+                    : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300'
+                }`;
+                btn.textContent = word;
+
+                btn.onclick = () => {
+                    const expected = task.target[state.builtWords.length];
+                    speak(word);
+
+                    if (word === expected) {
+                        playGentleSound('tap');
+                        state.builtWords.push(word);
+
+                        if (state.builtWords.length === task.target.length) {
+                            renderCurrentStage();
+                            setTimeout(() => {
+                                speak(task.fullSpeech);
+                                addStar(2);
+                                celebrate(false);
+                                showFeedback(true, task.fullSpeech);
+                            }, 350);
+
+                            setTimeout(() => {
+                                state.builtWords = [];
+                                if (state.builderIndex + 1 < state.builderTasks.length) {
+                                    state.builderIndex++;
+                                    renderCurrentStage();
+                                } else {
+                                    switchStage(6);
+                                }
+                            }, 2200);
+                        } else {
+                            renderCurrentStage();
+                        }
+                    } else {
+                        playGentleSound('tryAgain');
+                        btn.classList.add('wobble-hint');
+                        setTimeout(() => btn.classList.remove('wobble-hint'), 500);
+                        showFeedback(false, `Підказка: наступне слово "${expected}"`);
+                    }
+                };
+
+                bankEl.appendChild(btn);
+            });
+        }
+
+        /* ==========================================================================
+           11. ЕТАП 6: ВЕЛИКИЙ СУПЕР-КВІЗ 🏆 (Підсумок усього годинного уроку)
+           ========================================================================== */
+        function renderStage6Quiz(container) {
+            const q = state.quizTasks[state.quizIndex];
+            const progress = `${state.quizIndex + 1} / ${state.quizTasks.length}`;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-amber-300 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-extrabold text-sm">Супер-Квіз • ${q.category}</span>
+                    <span class="font-black text-slate-400 text-sm">Питання ${progress}</span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">${q.promptUa}</h2>
+
+                <button onclick="speak('${q.speech}')" class="kid-btn pulse-guide bg-gradient-to-r from-purple-500 to-pink-500 text-white border-4 border-purple-600 px-8 py-3.5 rounded-3xl font-black text-xl sm:text-2xl mb-7 inline-flex items-center gap-3">
+                    <span>Listen / Repeat</span> <span>🔊</span>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="quiz-grid"></div>
+            `;
+
+            container.appendChild(wrapper);
+            const grid = wrapper.querySelector('#quiz-grid');
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `kid-btn ${opt.swatch || 'bg-sky-50 border-sky-200'} border-4 rounded-3xl p-5 flex flex-col items-center justify-center min-h-[160px]`;
+                const count = opt.count || 1;
+                const emojis = Array(count).fill(`<span class="text-5xl">${opt.emoji}</span>`).join('');
+
+                btn.innerHTML = `
+                    <div class="flex flex-wrap justify-center gap-1 mb-2">${emojis}</div>
+                    <span class="font-black text-lg">${opt.label}</span>
+                `;
+
+                btn.onclick = () => {
+                    if (opt.correct) {
+                        speak(q.speech);
+                        addStar(2);
+                        celebrate(false);
+                        showFeedback(true, `Супер, Амелі! +2 зірочки!`);
+
+                        setTimeout(() => {
+                            if (state.quizIndex + 1 < state.quizTasks.length) {
+                                state.quizIndex++;
+                                renderCurrentStage();
+                            } else {
+                                state.currentStage = 7;
+                                renderCurrentStage();
+                            }
+                        }, 1300);
+                    } else {
+                        playGentleSound('tryAgain');
+                        btn.classList.add('wobble-hint');
+                        setTimeout(() => btn.classList.remove('wobble-hint'), 500);
+                        showFeedback(false, "Try again! Listen 🔊");
+                        speak(q.speech);
+                    }
+                };
+
+                grid.appendChild(btn);
+            });
+
+            setTimeout(() => speak(q.speech), 350);
+        }
+
+        /* ==========================================================================
+           12. ФІНАЛЬНИЙ ЕКРАН ПЕРЕМОГИ "AWESOME JOB, AMELI!"
+           ========================================================================== */
+        function renderVictoryScreen(container) {
+            celebrate(true);
+            setTimeout(() => speak("Awesome job, Ameli! You finished the whole English adventure!"), 400);
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full max-w-2xl bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-amber-300 pop-in text-center";
+
+            wrapper.innerHTML = `
+                <div class="text-7xl sm:text-8xl mb-4 animate-bounce">👑</div>
+                <h2 class="text-3xl sm:text-5xl font-black text-purple-600 mb-3">
+                    Awesome job, Ameli! 🌟
+                </h2>
+                <p class="text-lg sm:text-xl font-bold text-slate-600 mb-6">
+                    Ти пройшла весь великий урок! Ти знаєш слова про смаколики, веселі дії, тварин, кольори, цифри до 10 та вмієш будувати речення англійською!
+                </p>
+
+                <div class="bg-amber-100 border-4 border-amber-300 rounded-3xl py-5 px-8 inline-flex items-center gap-3 mb-8 shadow-inner">
+                    <span class="text-4xl sm:text-5xl">⭐</span>
+                    <span class="text-4xl sm:text-5xl font-black text-amber-600">${state.stars}</span>
+                    <span class="text-lg font-extrabold text-amber-800">зірочок!</span>
+                </div>
+
+                <div>
+                    <button onclick="resetMegaLesson()" class="kid-btn bg-emerald-500 hover:bg-emerald-600 text-white border-4 border-emerald-600 px-10 py-4 rounded-3xl font-black text-2xl inline-flex items-center gap-3">
+                        <span>Play again</span> <span>🔄</span>
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+        }
+
+        function resetMegaLesson() {
+            playGentleSound('tap');
+            state.stars = 0;
+            document.getElementById('star-count').textContent = '0';
+            state.dictTab = 'food';
+            state.listenedItems.clear();
+            state.monsterRound = 0;
+            state.robotRound = 0;
+            state.wheelRoundsDone = 0;
+            state.wheelTarget = null;
+            state.builderIndex = 0;
+            state.builtWords = [];
+            state.quizIndex = 0;
+            initAllTasks();
+            switchStage(1);
+        }
+
+        /* ==========================================================================
+           13. ЗАПУСК ДОДАТКУ
+           ========================================================================== */
+        window.onload = function() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+            initAllTasks();
+            updateNavUI();
+            renderCurrentStage();
+        };
+    </script>
+</body>
+</html>
